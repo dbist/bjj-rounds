@@ -69,6 +69,8 @@ h2{font-size:var(--round);line-height:1.25}
 .well svg{margin-top:3px;color:var(--good)}.well b{display:block;color:var(--good)}
 .work>li{margin-top:var(--s5)}
 h3{font-size:var(--work);line-height:1.3}
+.work{counter-reset:work}.work>li{counter-increment:work}
+h3::before{content:counter(work) ". ";color:var(--mut)}
 .times{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s2) 0}
 .times li{padding:1px var(--s2);border-radius:6px;background:var(--chip);font-size:var(--detail);font-variant-numeric:tabular-nums;white-space:nowrap}
 .drill{display:flex;align-items:center;gap:var(--s3);min-height:48px;margin-top:var(--s2);padding:var(--s2) var(--s3);border:1px solid var(--line);border-radius:8px;text-decoration:none;line-height:1.3}
@@ -119,7 +121,7 @@ h3{font-size:var(--work);line-height:1.3}
     <div class="head"><h2 id="h-1">Round 1</h2><span class="badge loss">Lost · triangle 2:46</span></div>
     <ul class="facts mut"><li>Time unknown</li><li>2:52 long</li><li class="who">Partner: Black gi, red patches</li></ul>
     <a class="watch" href="https://drive.google.com/file/d/1o_qyKuDfwtASPhM0Hn9IKYWwWRGYYkYG/view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch round 1</a>
-    <p class="res">The tap isn’t visible. This round’s place in the order is a guess.</p>
+    <p class="res">The tap isn’t visible. Rounds 2 to 4 are in order by the gym clock; this one’s place is a guess.</p>
     <div class="well"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg><p><b>Went well</b> Kept his feet when the partner pulled guard at 0:35. Never swept.</p></div>
   </div>
   <ol class="work">
@@ -267,7 +269,7 @@ let queued = false;
 function mark() {
   queued = false;
   const atEnd = scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  let now = cards.findLastIndex(c => c.getBoundingClientRect().top <= innerHeight * 0.35);
+  let now = Math.max(0, cards.findLastIndex(c => c.getBoundingClientRect().top <= innerHeight * 0.35));
   if (atEnd) {
     // The last rounds can't scroll all the way up, so trust the link that was tapped.
     const tapped = links.findIndex(a => a.hash === location.hash);
